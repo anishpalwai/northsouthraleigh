@@ -1,18 +1,42 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <h1>Academic contests across the Research Triangle.</h1>
-  <p>Regional competitions and prep workshops for students in Raleigh, Cary, Durham, and Chapel Hill.</p>
-  <a href="https://www.northsouth.org" target="_blank" class="btn-ns primary">Register</a>
-  <a href="{{ url_for('public.events') }}" class="btn-ns ms-1">View events</a>
-</section>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Research Triangle Chapter</span>
+  <h1>Igniting minds across the <em>Triangle.</em></h1>
+  <p>Regional contests and prep workshops for students in Raleigh, Cary, Durham, and Chapel Hill.</p>
+  <a href="https://www.northsouth.org" target="_blank" class="btn-ns gold">Register for contests</a>
+  <a href="{{ url_for('public.events') }}" class="btn-ns light ms-2">See events</a>
+</div></section>
+<div class="cities">Raleigh &bull; Cary &bull; Durham &bull; Chapel Hill</div>
 
-<div class="section-label">Upcoming</div>
-{% for event in featured_events %}
-<div class="row-item">
-  <span class="date">{{ event.event_date.strftime('%b %d') }}</span>
-  <div><div class="title">{{ event.title }}</div><div class="sub">{{ event.city }}</div></div>
-  <a class="go" href="{{ event.registration_url }}" target="_blank">Register &rarr;</a>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>30,000+</b><span>Scholarships awarded</span></div>
+    <div class="stat"><b>75+</b><span>Active U.S. chapters</span></div>
+    <div class="stat"><b>1989</b><span>Empowering students since</span></div>
+  </div>
+
+  <div class="sec d-flex justify-content-between align-items-end">
+    <div><span class="eyebrow">What's next</span><h2>Upcoming events</h2></div>
+    <a href="{{ url_for('public.events') }}" class="btn-ns">All events</a>
+  </div>
+  <div class="grid3">
+    {% for event in featured_events %}
+    <div class="card-ns">
+      <div class="date-big"><small>{{ event.event_date.strftime('%b %Y') }}</small><span>{{ event.event_date.strftime('%d') }}</span></div>
+      <h5>{{ event.title }}</h5>
+      <div class="meta mb-3">{{ event.city }} &middot; {{ event.time_range }}</div>
+      <a href="{{ event.registration_url }}" target="_blank" class="btn-ns primary mt-auto text-center">Register</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="cta">
+    <div><h3>Help us grow in the Triangle</h3><p>Volunteer at a contest or bring NorthSouth to your school.</p></div>
+    <div class="d-flex gap-2">
+      <a href="https://portal.northsouth.org/volunteer/#/auth/login" target="_blank" class="btn-ns gold">Volunteer</a>
+      <a href="{{ url_for('public.partnerships') }}" class="btn-ns light">Partner school</a>
+    </div>
+  </div>
 </div>
-{% endfor %}
 {% endblock %}

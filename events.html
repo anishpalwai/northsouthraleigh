@@ -1,19 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Events | NorthSouth Triangle{% endblock %}
 {% block content %}
-<div class="page-head">
-  <h1>Events</h1>
+<section class="page-banner"><div class="wrap">
+  <span class="eyebrow">Schedule</span><h1>Events</h1><p>Contests, workshops, and fundraisers across the Triangle.</p>
+</div></section>
+<div class="wrap">
   <div class="tabs">
     {% for city in cities %}<a href="{{ url_for('public.events', city=city) }}" class="{{ 'active' if selected_city == city }}">{{ city }}</a>{% endfor %}
   </div>
+  {% for event in events %}
+  <div class="event-row">
+    <div class="date-big"><small>{{ event.event_date.strftime('%b') }}</small><span>{{ event.event_date.strftime('%d') }}</span></div>
+    <div>
+      <span class="tag">{{ event.category }}</span>
+      <h5 class="mt-2 mb-1">{{ event.title }}</h5>
+      <div class="meta">{{ event.location_name }}, {{ event.city }} &middot; {{ event.time_range }}</div>
+    </div>
+    <a href="{{ event.registration_url }}" target="_blank" class="btn-ns primary">Register</a>
+  </div>
+  {% else %}
+  <p class="muted py-4">No events in {{ selected_city }} yet.</p>
+  {% endfor %}
 </div>
-{% for event in events %}
-<div class="row-item">
-  <span class="date">{{ event.event_date.strftime('%b %d') }}</span>
-  <div><div class="title">{{ event.title }}</div><div class="sub">{{ event.location_name }}, {{ event.city }} &middot; {{ event.time_range }}</div></div>
-  <a class="go" href="{{ event.registration_url }}" target="_blank">Register &rarr;</a>
-</div>
-{% else %}
-<p class="muted">No events in {{ selected_city }} yet.</p>
-{% endfor %}
 {% endblock %}

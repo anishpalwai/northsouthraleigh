@@ -1,79 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="ns-hero">
-  <div class="row align-items-center g-4">
-    <div class="col-lg-7">
-      <span class="ns-eyebrow"><i class="bi bi-lightning-charge-fill"></i> Triangle expansion 2026&ndash;27</span>
-      <h1>Preparing tomorrow's <em>scholars</em> &amp; leaders.</h1>
-      <p class="ns-lead mb-4">Following our national finals in Raleigh, NorthSouth is bringing regional STEM, spelling, and academic competitions to Wake, Durham, and Orange counties.</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="https://www.northsouth.org" target="_blank" class="ns-btn ns-btn-gold"><i class="bi bi-trophy-fill"></i> Register for contests</a>
-        <a href="https://www.northsouth.org" target="_blank" class="ns-btn"><i class="bi bi-people"></i> Volunteer with us</a>
-      </div>
-    </div>
-    <div class="col-lg-5">
-      <div class="ns-panel" style="background:rgba(14,25,21,.85);backdrop-filter:blur(8px)">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="ns-eyebrow">Chapter bulletins</span>
-          <span class="ns-meta"><span class="ns-live me-1"></span>Live</span>
-        </div>
-        {% for item in announcements %}
-        <div class="ns-bulletin">
-          <span class="ns-chip">{{ item.badge_text }}</span>
-          <h6>{{ item.title }}</h6>
-          <p class="ns-meta mb-0">{{ item.body }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
+<section class="hero">
+  <h1>Academic contests across the Research Triangle.</h1>
+  <p>Regional competitions and prep workshops for students in Raleigh, Cary, Durham, and Chapel Hill.</p>
+  <a href="https://www.northsouth.org" target="_blank" class="btn-ns primary">Register</a>
+  <a href="{{ url_for('public.events') }}" class="btn-ns ms-1">View events</a>
 </section>
 
-<div class="row g-3 mt-1">
-  {% for num, label in [('25,000+','Scholarships awarded'),('75+','Active U.S. chapters'),('4','Triangle counties'),('100%','Volunteer-driven')] %}
-  <div class="col-6 col-md-3"><div class="ns-stat"><b>{{ num }}</b><span>{{ label }}</span></div></div>
-  {% endfor %}
+<div class="section-label">Upcoming</div>
+{% for event in featured_events %}
+<div class="row-item">
+  <span class="date">{{ event.event_date.strftime('%b %d') }}</span>
+  <div><div class="title">{{ event.title }}</div><div class="sub">{{ event.city }}</div></div>
+  <a class="go" href="{{ event.registration_url }}" target="_blank">Register &rarr;</a>
 </div>
-
-<div class="ns-section">
-  <div><span class="ns-eyebrow">Photo wall</span><h2>Moments from the Triangle</h2></div>
-  <a href="{{ url_for('public.community') }}" class="ns-btn ns-btn-sm">Full wall <i class="bi bi-arrow-right"></i></a>
-</div>
-<div class="ns-marquee-wrapper"><div class="ns-marquee-track">
-  {% for _ in range(2) %}{% for photo in photos %}
-  <div class="ns-marquee-card">
-    <img src="{{ photo.image_url }}" alt="{{ photo.caption }}">
-    <div class="p-3"><span class="ns-chip">{{ photo.event_tag }}</span>
-      <p class="small fw-semibold mb-0 mt-2 text-truncate">{{ photo.caption }}</p></div>
-  </div>
-  {% endfor %}{% endfor %}
-</div></div>
-
-<div class="ns-section">
-  <div><span class="ns-eyebrow">What's next</span><h2>Upcoming events</h2></div>
-  <a href="{{ url_for('public.events') }}" class="ns-btn ns-btn-sm">Full calendar <i class="bi bi-arrow-right"></i></a>
-</div>
-<div class="row g-3">
-  {% for event in featured_events %}
-  <div class="col-md-4"><div class="ns-panel d-flex flex-column">
-    <div class="ns-event">
-      <div class="ns-date"><small>{{ event.event_date.strftime('%b') }}</small><b>{{ event.event_date.strftime('%d') }}</b></div>
-      <div><span class="ns-chip ns-chip-gold">{{ event.category }}</span><h5>{{ event.title }}</h5></div>
-    </div>
-    <p class="ns-meta mt-3 mb-1"><i class="bi bi-clock"></i> {{ event.time_range }}</p>
-    <p class="ns-meta mb-2"><i class="bi bi-geo-alt"></i> {{ event.location_name }}, {{ event.city }}</p>
-    <p class="ns-meta flex-grow-1">{{ event.description }}</p>
-    <a href="{{ event.registration_url }}" target="_blank" class="ns-btn ns-btn-sm justify-content-center">Register <i class="bi bi-arrow-up-right"></i></a>
-  </div></div>
-  {% endfor %}
-</div>
-
-<div class="ns-panel mt-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="height:auto">
-  <div><h5 class="mb-1">Connect with NorthSouth Triangle</h5><p class="ns-meta mb-0">Live competition updates, study tips, and winner highlights.</p></div>
-  <div class="d-flex gap-2">
-    <a href="https://www.instagram.com/northsouthfoundation" target="_blank" class="ns-btn ns-btn-sm"><i class="bi bi-instagram"></i> Instagram</a>
-    <a href="https://www.facebook.com/NorthSouthFoundation" target="_blank" class="ns-btn ns-btn-sm"><i class="bi bi-facebook"></i> Facebook</a>
-    <a href="https://www.linkedin.com/company/northsouth-foundation" target="_blank" class="ns-btn ns-btn-sm"><i class="bi bi-linkedin"></i> LinkedIn</a>
-  </div>
-</div>
+{% endfor %}
 {% endblock %}

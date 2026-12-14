@@ -1,62 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}NorthSouth Foundation | Research Triangle Chapter{% endblock %}</title>
+  <title>{% block title %}NorthSouth Triangle{% endblock %}</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/northsouth_theme.css') }}" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="{{ url_for('public.index') }}">NorthSouth Triangle</a>
+  <a class="link {{ 'active' if request.endpoint == 'public.events' }}" href="{{ url_for('public.events') }}">Events</a>
+  <a class="link {{ 'active' if request.endpoint == 'public.community' }}" href="{{ url_for('public.community') }}">Community</a>
+  <a class="link {{ 'active' if request.endpoint == 'public.partnerships' }}" href="{{ url_for('public.partnerships') }}">Schools</a>
+</div></header>
 
-<nav class="navbar navbar-expand-lg ns-nav py-2">
-  <div class="container">
-    <a class="navbar-brand ns-brand" href="{{ url_for('public.index') }}">
-      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 2L38 20L20 38L2 20L20 2Z" fill="#2E6F5E"/>
-        <path d="M20 8L32 20L20 32L8 20L20 8Z" stroke="#E89B2D" stroke-width="2"/>
-        <text x="20" y="24" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-weight="900" font-size="11">NS</text>
-      </svg>
-      <span>NorthSouth<small>Triangle Area</small></span>
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav mx-auto gap-1">
-        <li class="nav-item"><a class="nav-link ns-link {{ 'active' if request.endpoint == 'public.index' }}" href="{{ url_for('public.index') }}">Home</a></li>
-        <li class="nav-item"><a class="nav-link ns-link {{ 'active' if request.endpoint == 'public.events' }}" href="{{ url_for('public.events') }}">Events</a></li>
-        <li class="nav-item"><a class="nav-link ns-link {{ 'active' if request.endpoint == 'public.community' }}" href="{{ url_for('public.community') }}">Community</a></li>
-        <li class="nav-item"><a class="nav-link ns-link {{ 'active' if request.endpoint == 'public.partnerships' }}" href="{{ url_for('public.partnerships') }}">Schools</a></li>
-      </ul>
-      <div class="d-flex gap-2 mt-3 mt-lg-0">
-        <button class="ns-btn ns-btn-sm" disabled title="Coming in Phase 2"><i class="bi bi-person"></i> Log in</button>
-        <a href="https://www.northsouth.org" target="_blank" class="ns-btn ns-btn-gold ns-btn-sm">Register <i class="bi bi-arrow-up-right"></i></a>
-      </div>
-    </div>
-  </div>
-</nav>
-
-<main class="container flex-grow-1 pt-4">
+<main class="wrap flex-grow-1 w-100">
   {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ category }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-    {% endfor %}
+    {% for category, message in messages %}<div class="alert mt-4">{{ message }}</div>{% endfor %}
   {% endwith %}
   {% block content %}{% endblock %}
 </main>
 
-<footer class="ns-footer">
-  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-    <div><strong class="text-white">NorthSouth Foundation</strong> &middot; Research Triangle Chapter<br>Raleigh &middot; Cary &middot; Durham &middot; Chapel Hill</div>
-    <div class="d-flex gap-3 fs-5">
-      <a href="https://www.northsouth.org" target="_blank" class="fs-6">northsouth.org &#8599;</a>
-      <a href="https://www.facebook.com/NorthSouthFoundation" target="_blank"><i class="bi bi-facebook"></i></a>
-      <a href="https://www.instagram.com/northsouthfoundation" target="_blank"><i class="bi bi-instagram"></i></a>
-      <a href="https://www.linkedin.com/company/northsouth-foundation" target="_blank"><i class="bi bi-linkedin"></i></a>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="footer"><div class="wrap">
+  <span>NorthSouth Foundation &middot; Research Triangle</span>
+  <a href="https://www.northsouth.org" target="_blank">northsouth.org &#8599;</a>
+</div></footer>
 </body>
 </html>

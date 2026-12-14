@@ -1,36 +1,20 @@
 {% extends "base.html" %}
 {% block title %}Community | NorthSouth Triangle{% endblock %}
 {% block content %}
-<div class="ns-section" style="margin-top:2rem"><div><span class="ns-eyebrow">Partners</span><h2>Our Triangle sponsors</h2></div></div>
-<div class="row g-3">
-  {% for sponsor in sponsors %}
-  <div class="col-md-6"><div class="ns-panel d-flex align-items-center gap-3">
-    <div class="ns-logo-tile">{{ sponsor.logo_placeholder }}</div>
-    <div><span class="ns-chip ns-chip-gold">{{ sponsor.tier }}</span>
-      <h5 class="mt-2 mb-1">{{ sponsor.name }}</h5><p class="ns-meta mb-0">{{ sponsor.description }}</p></div>
-  </div></div>
-  {% endfor %}
-</div>
+<div class="page-head"><h1>Community</h1></div>
 
-<div class="ns-section"><div><span class="ns-eyebrow">Alumni</span><h2>Alumni spotlight</h2></div></div>
-<div class="row g-3">
-  {% for alum in alumni %}
-  <div class="col-md-6"><div class="ns-panel">
-    <p class="fs-5 fw-semibold mb-3" style="letter-spacing:-.01em">&ldquo;{{ alum.quote }}&rdquo;</p>
-    <div class="fw-bold">{{ alum.full_name }}</div>
-    <div class="ns-meta mb-2">{{ alum.graduation_info }}</div>
-    <span class="ns-chip">{{ alum.achievement }}</span>
-  </div></div>
-  {% endfor %}
-</div>
+<div class="section-label">Sponsors</div>
+{% for sponsor in sponsors %}
+<div class="list-item"><div class="title fw-medium">{{ sponsor.name }}</div><div class="muted small">{{ sponsor.tier }}</div></div>
+{% endfor %}
 
-<div class="ns-section"><div><span class="ns-eyebrow">Gallery</span><h2>Competition photo wall</h2></div></div>
-<div class="row g-3">
-  {% for photo in photos %}
-  <div class="col-sm-6 col-lg-4"><div class="ns-marquee-card w-100">
-    <img src="{{ photo.image_url }}" alt="{{ photo.caption }}">
-    <div class="p-3"><span class="ns-chip">{{ photo.event_tag }}</span><p class="small fw-semibold mb-0 mt-2">{{ photo.caption }}</p></div>
-  </div></div>
-  {% endfor %}
+<div class="section-label">Alumni</div>
+{% for alum in alumni %}
+<div class="list-item"><div class="fw-medium">{{ alum.full_name }}</div><div class="muted small">{{ alum.graduation_info }}</div></div>
+{% endfor %}
+
+<div class="section-label">Photos</div>
+<div class="photos">
+  {% for photo in photos %}<img src="{{ photo.image_url }}" alt="{{ photo.caption }}" loading="lazy">{% endfor %}
 </div>
 {% endblock %}

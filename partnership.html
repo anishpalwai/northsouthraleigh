@@ -1,28 +1,23 @@
 {% extends "base.html" %}
-{% block title %}School Partnerships | NorthSouth Triangle{% endblock %}
+{% block title %}Schools | NorthSouth Triangle{% endblock %}
 {% block content %}
-<div class="row justify-content-center mt-4"><div class="col-lg-8">
-  <span class="ns-eyebrow">Schools</span>
-  <h2 class="mt-2">Partner with NorthSouth in your school</h2>
-  <p class="text-muted mb-4">We work with Wake, Durham, Orange, and Johnston County schools to host regional competitions, launch after-school STEM and spelling prep clubs, and provide fee waivers for Title I students.</p>
-  <form method="POST" class="ns-panel p-4" style="height:auto"><div class="row g-3">
-    <div class="col-md-6"><label class="form-label">School name</label>
-      <input type="text" name="school_name" class="form-control" required placeholder="e.g., Enloe Magnet High School"></div>
-    <div class="col-md-6"><label class="form-label">District / county</label>
-      <select name="district" class="form-select">
-        <option>Wake County (WCPSS)</option><option>Durham Public Schools</option><option>Chapel Hill-Carrboro City Schools</option>
-        <option>Johnston / Chatham County</option><option>Private / Charter School</option></select></div>
-    <div class="col-md-6"><label class="form-label">Contact name &amp; role</label>
-      <input type="text" name="contact_name" class="form-control" required placeholder="e.g., Jane Doe, Principal / PTA Lead"></div>
-    <div class="col-md-6"><label class="form-label">Contact email</label>
-      <input type="email" name="contact_email" class="form-control" required placeholder="name@school.edu"></div>
-    <div class="col-12"><label class="form-label">Partnership interest</label>
-      <select name="partnership_type" class="form-select">
-        <option>Host a Weekend Regional Competition</option><option>Start an After-School NorthSouth Prep Club</option>
-        <option>Title I / Underserved Student Outreach</option><option>High School Volunteer Chapter</option></select></div>
-    <div class="col-12"><label class="form-label">Additional details</label>
-      <textarea name="notes" rows="3" class="form-control" placeholder="Preferred dates, available classrooms, or questions..."></textarea></div>
-    <div class="col-12"><button type="submit" class="ns-btn ns-btn-gold w-100 justify-content-center">Submit partnership inquiry</button></div>
-  </div></form>
-</div></div>
+<div class="page-head">
+  <h1>Partner with us</h1>
+  <p class="muted mb-0 mt-2">Host a contest or start a prep club at your school.</p>
+</div>
+<form method="POST" class="d-flex flex-column gap-3" style="max-width:480px">
+  <div><label class="form-label">School</label><input type="text" name="school_name" class="form-control" required></div>
+  <div><label class="form-label">District</label>
+    <select name="district" class="form-select">
+      <option>Wake County (WCPSS)</option><option>Durham Public Schools</option><option>Chapel Hill-Carrboro City Schools</option>
+      <option>Johnston / Chatham County</option><option>Private / Charter School</option></select></div>
+  <div><label class="form-label">Your name &amp; role</label><input type="text" name="contact_name" class="form-control" required></div>
+  <div><label class="form-label">Email</label><input type="email" name="contact_email" class="form-control" required></div>
+  <div><label class="form-label">Interest</label>
+    <select name="partnership_type" class="form-select">
+      <option>Host a Weekend Regional Competition</option><option>Start an After-School NorthSouth Prep Club</option>
+      <option>Title I / Underserved Student Outreach</option><option>High School Volunteer Chapter</option></select></div>
+  <div><label class="form-label">Notes (optional)</label><textarea name="notes" rows="3" class="form-control"></textarea></div>
+  <div><button type="submit" class="btn-ns primary">Submit</button></div>
+</form>
 {% endblock %}

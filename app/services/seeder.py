@@ -100,35 +100,35 @@ class DatabaseSeeder:
         PhotoWallItem(
             caption='Raleigh National Finals Opening Ceremony',
             event_tag='Raleigh Nationals',
-            image_url='https://placehold.co/600x400/2e6f5e/white?text=Raleigh+Finals+Opening'
+            image_url='https://placehold.co/600x400/347463/white?text=Raleigh+Finals+Opening'
         ).save()
 
         PhotoWallItem(
             caption='Triangle Student Volunteers at Check-In',
             event_tag='Volunteer Crew',
-            image_url='https://placehold.co/600x400/1d4d40/white?text=Triangle+Volunteers'
+            image_url='https://placehold.co/600x400/113b31/white?text=Triangle+Volunteers'
         ).save()
 
         PhotoWallItem(
             caption='Math Bee Winners Celebration',
             event_tag='Awards Ceremony',
-            image_url='https://placehold.co/600x400/e89b2d/white?text=Math+Bee+Winners'
+            image_url='https://placehold.co/600x400/ef8450/white?text=Math+Bee+Winners'
         ).save()
 
         PhotoWallItem(
             caption='Spelling Bee Finals Stage',
             event_tag='Spelling Bee',
-            image_url='https://placehold.co/600x400/2e6f5e/white?text=Spelling+Bee+Stage'
+            image_url='https://placehold.co/600x400/347463/white?text=Spelling+Bee+Stage'
         ).save()
 
         PhotoWallItem(
             caption='STEM & Science Prep Workshop in Cary',
             event_tag='Prep Workshop',
-            image_url='https://placehold.co/600x400/1d4d40/white?text=Cary+STEM+Workshop'
+            image_url='https://placehold.co/600x400/113b31/white?text=Cary+STEM+Workshop'
         ).save()
 
         PhotoWallItem(
             caption='NC State Campus Check-In Squad',
             event_tag='Team Raleigh',
-            image_url='https://placehold.co/600x400/e89b2d/white?text=NC+State+Event+Team'
+            image_url='https://placehold.co/600x400/ef8450/white?text=NC+State+Event+Team'
         ).save()

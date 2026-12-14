@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NorthSouth Foundation | Research Triangle Chapter{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/northsouth_icon.png') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/northsouth_theme.css') }}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <span>NorthSouth Foundation &middot; 501(c)(3) Non-Profit</span>
+    <span class="utility-pill"><span class="utility-dot"></span> Raleigh &middot; Cary &middot; Durham &middot; Chapel Hill</span>
+  </div>
+</div>
+
+<header class="nav" id="mainNav">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('public.index') }}" aria-label="NorthSouth Raleigh Home">
+      <img src="{{ url_for('static', filename='images/northsouth_raleigh_horizontal.png') }}" alt="NorthSouth Raleigh" class="brand-logo-img">
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="{{ 'active' if request.endpoint == 'public.index' }}" {% if request.endpoint == 'public.index' %}aria-current="page"{% endif %} href="{{ url_for('public.index') }}">Home</a>
+      <a class="{{ 'active' if request.endpoint == 'public.events' }}" {% if request.endpoint == 'public.events' %}aria-current="page"{% endif %} href="{{ url_for('public.events') }}">Events</a>
+      <a class="{{ 'active' if request.endpoint == 'public.community' }}" {% if request.endpoint == 'public.community' %}aria-current="page"{% endif %} href="{{ url_for('public.community') }}">Community</a>
+      <a class="{{ 'active' if request.endpoint == 'public.partnerships' }}" {% if request.endpoint == 'public.partnerships' %}aria-current="page"{% endif %} href="{{ url_for('public.partnerships') }}">Schools</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn-ns" href="https://portal.northsouth.org/volunteer/#/auth/login" target="_blank" rel="noopener noreferrer">Volunteer</a>
+      <a class="btn-ns primary" href="https://portal.northsouth.org/app9/Don_athonDonorDetails.aspx?id=1" target="_blank" rel="noopener noreferrer">Donate</a>
+    </div>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="wrap pt-3">{% for category, message in messages %}<div class="alert">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<main class="flex-grow-1">{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="{{ url_for('public.index') }}">
+        <img src="{{ url_for('static', filename='images/northsouth_raleigh_stacked_green.png') }}" alt="NorthSouth Raleigh" class="footer-logo-img">
+      </a>
+      <div class="footer-links">
+        <a href="https://www.northsouth.org" target="_blank" rel="noopener noreferrer">northsouth.org</a>
+        <a href="https://www.facebook.com/NorthSouthFoundation/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/northsouthfoundation/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/northsouthfoundation" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+    <div class="legal">NorthSouth Foundation Research Triangle Chapter &middot; Raleigh &middot; Cary &middot; Durham &middot; Chapel Hill</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 1. Scroll progress bar & subtle navbar shadow
+  const bar = document.getElementById('scrollProgress');
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar && docHeight > 0) bar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+    if (nav) nav.classList.toggle('scrolled', scrollTop > 12);
+  }, { passive: true });
+
+  // 2. Smooth scroll-reveal observer
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
+
+  // 3. Animated stat counters
+  const counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && counters.length) {
+    const countIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1100;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.innerHTML = Math.floor(eased * target).toLocaleString() + (suffix ? '<span>' + suffix + '</span>' : '');
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        countIo.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    counters.forEach(c => countIo.observe(c));
+  }
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Community | NorthSouth Triangle{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <div class="wrap reveal visible">
+    <span class="eyebrow">Community</span>
+    <h1>Sponsors &amp; alumni</h1>
+    <p>The partners, mentors, and students behind the Triangle chapter.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="sec reveal" style="margin-top:2.75rem"><h2>Sponsors</h2></div>
+  <div class="grid2">
+    {% for sponsor in sponsors %}
+    <div class="card-ns flex-row align-items-center gap-3 reveal">
+      <div class="logo-tile">{{ sponsor.logo_placeholder }}</div>
+      <div><span class="tag">{{ sponsor.tier }}</span><h5 class="mt-2 mb-0">{{ sponsor.name }}</h5></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="sec reveal"><h2>Alumni</h2></div>
+  <div class="grid2">
+    {% for alum in alumni %}
+    <div class="card-ns reveal">
+      <p class="fw-semibold mb-3">&ldquo;{{ alum.quote }}&rdquo;</p>
+      <div class="mt-auto"><strong>{{ alum.full_name }}</strong><div class="meta">{{ alum.graduation_info }}</div></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="sec reveal">
+    <div class="d-flex justify-content-between align-items-end">
+      <h2 class="mb-0">Photo wall</h2>
+      <span class="muted" style="font-size:.82rem">Click any photo to enlarge</span>
+    </div>
+  </div>
+  <div class="photos">
+    {% for photo in photos %}
+    <div class="photo-item reveal" role="button" tabindex="0" data-img="{{ photo.image_url }}" data-caption="{{ photo.caption }} ({{ photo.event_tag }})">
+      <img src="{{ photo.image_url }}" alt="{{ photo.caption }}" loading="lazy">
+      <div class="photo-caption">{{ photo.caption }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="ns-lightbox" id="nsLightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+  <div class="ns-lightbox-card">
+    <img src="" alt="" id="lightboxImg">
+    <div class="ns-lightbox-bar">
+      <strong id="lightboxCaption" style="font-size:.9rem;color:var(--ns-ink)"></strong>
+      <button type="button" class="btn-ns" id="lightboxClose">Close</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function(){
+  const lb = document.getElementById('nsLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const lbClose = document.getElementById('lightboxClose');
+  document.querySelectorAll('.photo-item').forEach(item => {
+    const open = () => {
+      lbImg.src = item.getAttribute('data-img');
+      lbImg.alt = item.getAttribute('data-caption');
+      lbCap.textContent = item.getAttribute('data-caption');
+      lb.classList.add('open');
+    };
+    item.addEventListener('click', open);
+    item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  if (lbClose) lbClose.addEventListener('click', () => lb.classList.remove('open'));
+  if (lb) lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb) lb.classList.remove('open'); });
+})();
+</script>
+{% endblock %}

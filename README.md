@@ -1,6 +1,6 @@
 # NorthSouth Triangle Hub (Phase 1)
 
-Public website for the NorthSouth Foundation Research Triangle chapter. Flask + SQLAlchemy + Bootstrap 5, dark UI v2.
+Public website for the NorthSouth Foundation Research Triangle chapter. Flask + SQLAlchemy + Bootstrap 5, NorthSouth forest-green and gold responsive UI.
 
 ## Run locally
     python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate

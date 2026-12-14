@@ -8,19 +8,19 @@
   <link href="{{ url_for('static', filename='css/northsouth_theme.css') }}" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100">
-<header class="nav"><div class="wrap">
+<div class="utility-bar"><div class="wrap"><span>NorthSouth Foundation</span><span>Serving Raleigh &middot; Cary &middot; Durham &middot; Chapel Hill</span></div></div><header class="nav"><div class="wrap">
   <a class="brand" href="{{ url_for('public.index') }}">
     <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M20 2L38 20L20 38L2 20L20 2Z" fill="#2E6F5E"/><path d="M20 8L32 20L20 32L8 20L20 8Z" stroke="#E89B2D" stroke-width="2"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="11">NS</text></svg>
     <span>NorthSouth<small>Triangle Area</small></span>
   </a>
-  <nav class="nav-links">
-    <a class="{{ 'active' if request.endpoint == 'public.events' }}" href="{{ url_for('public.events') }}">Events</a>
-    <a class="{{ 'active' if request.endpoint == 'public.community' }}" href="{{ url_for('public.community') }}">Community</a>
-    <a class="{{ 'active' if request.endpoint == 'public.partnerships' }}" href="{{ url_for('public.partnerships') }}">Schools</a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a class="{{ 'active' if request.endpoint == 'public.events' }}" {% if request.endpoint == 'public.events' %}aria-current="page"{% endif %} href="{{ url_for('public.events') }}">Events</a>
+    <a class="{{ 'active' if request.endpoint == 'public.community' }}" {% if request.endpoint == 'public.community' %}aria-current="page"{% endif %} href="{{ url_for('public.community') }}">Community</a>
+    <a class="{{ 'active' if request.endpoint == 'public.partnerships' }}" {% if request.endpoint == 'public.partnerships' %}aria-current="page"{% endif %} href="{{ url_for('public.partnerships') }}">Schools</a>
   </nav>
   <div class="nav-cta">
-    <a class="btn-ns" href="https://portal.northsouth.org/volunteer/#/auth/login" target="_blank">Volunteer</a>
-    <a class="btn-ns gold" href="https://portal.northsouth.org/app9/Don_athonDonorDetails.aspx?id=1" target="_blank">Donate</a>
+    <a class="btn-ns" href="https://portal.northsouth.org/volunteer/#/auth/login" target="_blank" rel="noopener noreferrer">Volunteer</a>
+    <a class="btn-ns gold" href="https://portal.northsouth.org/app9/Don_athonDonorDetails.aspx?id=1" target="_blank" rel="noopener noreferrer">Donate</a>
   </div>
 </div></header>
 
@@ -33,10 +33,10 @@
   <div class="top">
     <span class="brand"><span>NorthSouth<small>Research Triangle Chapter</small></span></span>
     <div>
-      <a href="https://www.northsouth.org" target="_blank">northsouth.org</a>
-      <a href="https://www.facebook.com/NorthSouthFoundation/" target="_blank">Facebook</a>
-      <a href="https://www.instagram.com/northsouthfoundation/" target="_blank">Instagram</a>
-      <a href="https://www.linkedin.com/company/northsouthfoundation" target="_blank">LinkedIn</a>
+      <a href="https://www.northsouth.org" target="_blank" rel="noopener noreferrer">northsouth.org</a>
+      <a href="https://www.facebook.com/NorthSouthFoundation/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.instagram.com/northsouthfoundation/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/northsouthfoundation" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
   <div class="legal">Raleigh &middot; Cary &middot; Durham &middot; Chapel Hill</div>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Events | NorthSouth Triangle{% endblock %}
+{% block content %}
+<div class="ns-section" style="margin-top:2rem">
+  <div><span class="ns-eyebrow">Schedule</span><h2>Triangle events</h2>
+    <p class="text-muted mb-0">Competitions, prep workshops, and fundraisers by city.</p></div>
+  <div class="d-flex flex-wrap gap-2">
+    {% for city in cities %}
+    <a href="{{ url_for('public.events', city=city) }}" class="ns-pill {{ 'active' if selected_city == city }}">{{ city }}</a>
+    {% endfor %}
+  </div>
+</div>
+<div class="d-flex flex-column gap-3">
+  {% for event in events %}
+  <div class="ns-panel"><div class="row align-items-center g-3">
+    <div class="col-md-9 ns-event">
+      <div class="ns-date"><small>{{ event.event_date.strftime('%b') }}</small><b>{{ event.event_date.strftime('%d') }}</b></div>
+      <div>
+        <span class="ns-chip ns-chip-gold">{{ event.category }}</span>
+        <h5>{{ event.title }}</h5>
+        <p class="ns-meta mb-1"><i class="bi bi-clock"></i> {{ event.time_range }} &nbsp;&middot;&nbsp; <i class="bi bi-geo-alt"></i> {{ event.location_name }}, {{ event.city }}, NC</p>
+        <p class="ns-meta mb-0">{{ event.description }}</p>
+      </div>
+    </div>
+    <div class="col-md-3 text-md-end"><a href="{{ event.registration_url }}" target="_blank" class="ns-btn ns-btn-gold ns-btn-sm">Register <i class="bi bi-arrow-up-right"></i></a></div>
+  </div></div>
+  {% else %}
+  <div class="ns-panel text-center text-muted py-5">No events scheduled in {{ selected_city }} yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}
